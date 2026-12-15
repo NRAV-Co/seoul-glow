@@ -49,4 +49,533 @@
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F5F0EA; }
-    ::-webkit-scrollbar-thumb { background: #D5C8BD; border-radius: 3px;
+    ::-webkit-scrollbar-thumb { background: #D5C8BD; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B87A65; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    .glass-nav {
+      background: rgba(251, 249, 246, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+    .product-card:hover .quick-view-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-espresso">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-espresso text-pearl text-[11px] sm:text-xs py-2.5 px-4 tracking-wider uppercase font-medium">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <span class="hidden md:inline-block text-pearl/70" data-i18n="topBarLeft">100% Оригінальна K-Beauty косметика з Сеула</span>
+      <span class="mx-auto text-center" data-i18n="topBarCenter">Безкоштовна доставка Новою Поштою від 2 000 ₴ • Мініатюри в подарунок</span>
+      <a href="#quiz" class="hidden md:inline-block underline underline-offset-4 hover:text-gold transition" data-i18n="topBarRight">Підбір догляду →</a>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-sand/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Left Nav -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.14em] text-espresso/80">
+        <a href="#catalog" class="hover:text-terracotta transition" data-i18n="navCatalog">Каталог</a>
+        <a href="#ritual" class="hover:text-terracotta transition" data-i18n="navRitual">4 Кроки догляду</a>
+        <a href="#quiz" class="hover:text-terracotta transition" data-i18n="navQuiz">Діагностика шкіри</a>
+        <a href="#philosophy" class="hover:text-terracotta transition" data-i18n="navAbout">Про бутик</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 -ml-2 text-espresso hover:text-terracotta transition" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+
+      <!-- Brand Logo: SEOUL GLOW -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-espresso text-pearl flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-[28px] font-semibold tracking-[0.18em] leading-none text-espresso">
+            SEOUL <span class="font-normal italic text-terracotta tracking-[0.06em]">GLOW</span>
+          </span>
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.28em] text-taupe mt-0.5">Korean Skincare Curated</span>
+        </div>
+      </a>
+
+      <!-- Right Actions: Language Switcher + Search + Cart -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle Switcher (UA / EN) -->
+        <div class="flex items-center bg-ivory border border-sand rounded-full p-0.5 text-[11px] font-bold tracking-wider">
+          <button type="button" onclick="setLanguage('uk')" id="langBtnUk" class="px-2.5 py-1 rounded-full bg-espresso text-pearl transition-all cursor-pointer">UA</button>
+          <button type="button" onclick="setLanguage('en')" id="langBtnEn" class="px-2.5 py-1 rounded-full text-taupe hover:text-espresso transition-all cursor-pointer">EN</button>
+        </div>
+
+        <a href="#catalog" onclick="setTimeout(() => document.getElementById('searchInput').focus(), 200)" class="hidden sm:inline-flex p-2 text-espresso/80 hover:text-terracotta transition" title="Search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        </a>
+
+        <button type="button" onclick="openCart()" class="relative flex items-center gap-2 bg-espresso text-pearl hover:bg-terracotta transition-colors duration-300 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline" data-i18n="cartBtn">Кошик</span>
+          <span id="cartCount" class="bg-pearl text-espresso text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-pearl border-b border-sand px-6 py-5 space-y-4">
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block text-sm font-semibold uppercase tracking-widest text-espresso" data-i18n="mobileNavCatalog">Каталог засобів</a>
+      <a href="#ritual" onclick="toggleMobileMenu()" class="block text-sm font-semibold uppercase tracking-widest text-espresso" data-i18n="mobileNavRitual">4 Кроки ритуалу</a>
+      <a href="#quiz" onclick="toggleMobileMenu()" class="block text-sm font-semibold uppercase tracking-widest text-espresso" data-i18n="mobileNavQuiz">Онлайн-підбір догляду</a>
+      <a href="#philosophy" onclick="toggleMobileMenu()" class="block text-sm font-semibold uppercase tracking-widest text-espresso" data-i18n="mobileNavAbout">Філософія SEOUL GLOW</a>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-pearl via-ivory to-blush/50 border-b border-sand/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-7 animate-fade-up">
+          <div class="inline-flex items-center gap-2.5 bg-pearl/90 border border-sand px-4 py-1.5 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso/80" data-i18n="heroBadge">Колекція Весна / Літо • Прямі поставки з Кореї</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[64px] font-medium leading-[1.06] text-espresso" data-i18n="heroTitle">
+            Мистецтво чистого <span class="italic font-normal text-terracotta">сяйва шкіри</span> з серця Сеула
+          </h1>
+
+          <p class="text-taupe text-base sm:text-lg leading-relaxed max-w-xl font-normal" data-i18n="heroSubtitle">
+            Кураторська селекція культових корейських формул для відновлення мікробіому, глибокого зволоження та делікатного догляду без подразнень. Тільки сертифіковані оригінали з батч-кодами.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog" class="bg-espresso text-pearl hover:bg-terracotta transition-all duration-300 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.16em] shadow-editorial" data-i18n="heroCtaPrimary">
+              Перейти до каталогу
+            </a>
+            <a href="#quiz" class="bg-pearl text-espresso border border-espresso/20 hover:border-espresso transition-all duration-300 px-7 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.16em]" data-i18n="heroCtaSecondary">
+              Підібрати догляд за 1 хв
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-sand/90 max-w-lg">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">100%</div>
+              <div class="text-xs text-taupe mt-0.5" data-i18n="metric1">Оригінал із Сеула</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">4.9 ★</div>
+              <div class="text-xs text-taupe mt-0.5" data-i18n="metric2">Оцінка клієнтів</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-espresso" data-i18n="metric3Val">24 год</div>
+              <div class="text-xs text-taupe mt-0.5" data-i18n="metric3">Відправка по Україні</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[28px] overflow-hidden shadow-float aspect-[4/4.3] bg-ivory border border-white/60">
+            <img 
+              src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1200&q=85" 
+              alt="SEOUL GLOW Korean Skincare" 
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-transparent"></div>
+
+            <!-- Floating Bestseller Card -->
+            <div class="absolute bottom-5 left-5 right-5 sm:left-7 sm:right-7 glass-nav border border-white/70 rounded-2xl p-4 sm:p-5 shadow-editorial flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=200&q=80" alt="Centella Ampoule" class="w-14 h-14 rounded-xl object-cover border border-sand">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-terracotta" data-i18n="heroFloatTag">Бестселер тижня</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-semibold text-espresso leading-tight">SKIN1004 Centella Ampoule</h3>
+                  <p class="text-xs text-taupe" data-i18n="heroFloatSub">100% екстракт центели • 640 ₴</p>
+                </div>
+              </div>
+              <button type="button" onclick="addToCart(1)" class="shrink-0 bg-espresso text-pearl hover:bg-terracotta transition px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer" data-i18n="addBtnShort">
+                + У кошик
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Marquee Strip -->
+  <section class="bg-pearl border-b border-sand py-5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-12 sm:gap-16 text-espresso/60 font-serif text-xl sm:text-2xl tracking-[0.22em] uppercase select-none">
+      <span>SKIN1004</span><span>•</span>
+      <span>ANUA</span><span>•</span>
+      <span>BEAUTY OF JOSEON</span><span>•</span>
+      <span>ROUND LAB</span><span>•</span>
+      <span>COSRX</span><span>•</span>
+      <span>LANEIGE</span><span>•</span>
+      <span>TORRIDEN</span><span>•</span>
+      <span>MEDI-PEEL</span><span>•</span>
+      <span>DR. ALTHEA</span><span>•</span>
+      <span>MA:NYO</span><span>•</span>
+      <span>SKIN1004</span><span>•</span>
+      <span>ANUA</span><span>•</span>
+      <span>BEAUTY OF JOSEON</span><span>•</span>
+      <span>ROUND LAB</span><span>•</span>
+      <span>COSRX</span><span>•</span>
+      <span>LANEIGE</span><span>•</span>
+      <span>TORRIDEN</span><span>•</span>
+      <span>MEDI-PEEL</span><span>•</span>
+      <span>DR. ALTHEA</span><span>•</span>
+      <span>MA:NYO</span><span>•</span>
+    </div>
+  </section>
+
+  <!-- Interactive Catalog Section -->
+  <section id="catalog" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta" data-i18n="catEyebrow">Кураторська вітрина</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso mt-2" data-i18n="catTitle">Бестселери <span class="italic font-normal">SEOUL GLOW</span></h2>
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="filterProducts()" 
+            placeholder="Пошук за назвою або активом..." 
+            class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-full pl-10 pr-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 transition"
+          />
+          <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        </div>
+
+        <select id="sortSelect" onchange="filterProducts()" class="bg-white border border-sand focus:border-terracotta outline-none rounded-full px-4 py-2.5 text-sm text-espresso cursor-pointer">
+          <option value="featured" data-i18n="sortPopular">За популярністю</option>
+          <option value="price-asc" data-i18n="sortPriceAsc">Від дешевших до дорожчих</option>
+          <option value="price-desc" data-i18n="sortPriceDesc">Від дорожчих до дешевших</option>
+          <option value="rating" data-i18n="sortRating">За рейтингом</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8" id="categoryTabs">
+      <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn active bg-espresso text-pearl px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabAll">Усі засоби</button>
+      <button type="button" onclick="setCategory('cleansing')" data-cat="cleansing" class="cat-btn bg-white border border-sand text-espresso hover:border-espresso px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabCleansing">Очищення</button>
+      <button type="button" onclick="setCategory('toner')" data-cat="toner" class="cat-btn bg-white border border-sand text-espresso hover:border-espresso px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabToner">Тонери та есенції</button>
+      <button type="button" onclick="setCategory('serum')" data-cat="serum" class="cat-btn bg-white border border-sand text-espresso hover:border-espresso px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabSerum">Сироватки</button>
+      <button type="button" onclick="setCategory('cream')" data-cat="cream" class="cat-btn bg-white border border-sand text-espresso hover:border-espresso px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabCream">Креми та маски</button>
+      <button type="button" onclick="setCategory('spf')" data-cat="spf" class="cat-btn bg-white border border-sand text-espresso hover:border-espresso px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition cursor-pointer" data-i18n="tabSpf">SPF Захист</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+      <!-- Rendered via JS -->
+    </div>
+  </section>
+
+  <!-- 4 Steps of K-Beauty Ritual Section -->
+  <section id="ritual" class="py-16 sm:py-24 bg-ivory border-y border-sand/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta" data-i18n="ritualEyebrow">Система базового догляду</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso mt-2" data-i18n="ritualTitle">4 кроки корейського ритуалу</h2>
+        </div>
+        <button type="button" onclick="addFullRitualToCart()" class="self-start md:self-auto bg-espresso text-pearl hover:bg-terracotta transition px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest shadow-sm cursor-pointer" data-i18n="ritualAddAll">
+          Додати весь набір у кошик (2 670 ₴)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="bg-pearl rounded-2xl p-6 border border-sand/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-4xl italic text-terracotta">01</span>
+              <span class="text-[11px] uppercase tracking-widest font-semibold text-taupe bg-ivory px-3 py-1 rounded-full" data-i18n="step1Tag">Гідрофільне очищення</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="step1Title">Делікатне зняття SPF та макіяжу</h3>
+            <p class="text-sm text-taupe leading-relaxed mb-5" data-i18n="step1Desc">MA:NYO Pure Cleansing Oil розчиняє себум і забруднення, не порушуючи ліпідний бар’єр шкіри.</p>
+          </div>
+          <div class="pt-4 border-t border-sand flex items-center justify-between">
+            <span class="font-semibold text-espresso">760 ₴</span>
+            <button type="button" onclick="addToCart(9)" class="text-xs font-bold uppercase tracking-wider text-terracotta hover:text-espresso transition cursor-pointer" data-i18n="step1Btn">+ Додати крок 1</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-pearl rounded-2xl p-6 border border-sand/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-4xl italic text-terracotta">02</span>
+              <span class="text-[11px] uppercase tracking-widest font-semibold text-taupe bg-ivory px-3 py-1 rounded-full" data-i18n="step2Tag">Тонізація</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="step2Title">Баланс pH та заспокоєння</h3>
+            <p class="text-sm text-taupe leading-relaxed mb-5" data-i18n="step2Desc">ANUA Heartleaf 77% Soothing Toner миттєво знімає почервоніння та готує шкіру до активів.</p>
+          </div>
+          <div class="pt-4 border-t border-sand flex items-center justify-between">
+            <span class="font-semibold text-espresso">690 ₴</span>
+            <button type="button" onclick="addToCart(2)" class="text-xs font-bold uppercase tracking-wider text-terracotta hover:text-espresso transition cursor-pointer" data-i18n="step2Btn">+ Додати крок 2</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-pearl rounded-2xl p-6 border border-sand/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-4xl italic text-terracotta">03</span>
+              <span class="text-[11px] uppercase tracking-widest font-semibold text-taupe bg-ivory px-3 py-1 rounded-full" data-i18n="step3Tag">Глибоке живлення</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="step3Title">Ампула відновлення бар’єру</h3>
+            <p class="text-sm text-taupe leading-relaxed mb-5" data-i18n="step3Desc">SKIN1004 Madagascar Centella Ampoule зміцнює судини та повертає шкірі природну пружність.</p>
+          </div>
+          <div class="pt-4 border-t border-sand flex items-center justify-between">
+            <span class="font-semibold text-espresso">640 ₴</span>
+            <button type="button" onclick="addToCart(1)" class="text-xs font-bold uppercase tracking-wider text-terracotta hover:text-espresso transition cursor-pointer" data-i18n="step3Btn">+ Додати крок 3</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-pearl rounded-2xl p-6 border border-sand/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-4xl italic text-terracotta">04</span>
+              <span class="text-[11px] uppercase tracking-widest font-semibold text-taupe bg-ivory px-3 py-1 rounded-full" data-i18n="step4Tag">Щоденний SPF</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="step4Title">Невагомий фотозахист</h3>
+            <p class="text-sm text-taupe leading-relaxed mb-5" data-i18n="step4Desc">Beauty of Joseon Relief Sun SPF50+ з екстрактом рису та пробіотиками без білих слідів.</p>
+          </div>
+          <div class="pt-4 border-t border-sand flex items-center justify-between">
+            <span class="font-semibold text-espresso">580 ₴</span>
+            <button type="button" onclick="addToCart(3)" class="text-xs font-bold uppercase tracking-wider text-terracotta hover:text-espresso transition cursor-pointer" data-i18n="step4Btn">+ Додати крок 4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Skin Consultation Quiz -->
+  <section id="quiz" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-blush/70 via-ivory to-pearl border border-sand rounded-[32px] p-7 sm:p-12 shadow-editorial">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta" data-i18n="quizEyebrow">Персональний косметолог SEOUL GLOW</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-espresso mt-2" data-i18n="quizTitle">Підберемо систему догляду під вашу шкіру</h2>
+        <p class="text-taupe text-sm sm:text-base mt-3" data-i18n="quizSubtitle">Оберіть тип шкіри та головний запит — ми сформуємо персональну схему ранкового та вечірнього догляду в Telegram.</p>
+      </div>
+
+      <form id="quizForm" onsubmit="submitQuiz(event)" class="space-y-7 max-w-3xl mx-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-espresso mb-3" data-i18n="quizQ1">1. Ваш тип шкіри:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="skinTypeOptions">
+            <button type="button" onclick="selectQuizOption('skinType', 'Суха / зневоднена', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="skinDry">Суха</button>
+            <button type="button" onclick="selectQuizOption('skinType', 'Комбінована', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="skinCombo">Комбінована</button>
+            <button type="button" onclick="selectQuizOption('skinType', 'Жирна / проблемна', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="skinOily">Жирна</button>
+            <button type="button" onclick="selectQuizOption('skinType', 'Чутлива / купероз', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="skinSensitive">Чутлива</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-widest text-espresso mb-3" data-i18n="quizQ2">2. Головна мета догляду:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="goalOptions">
+            <button type="button" onclick="selectQuizOption('goal', 'Глибоке зволоження та сяйво', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="goalGlow">Зволоження та Glow</button>
+            <button type="button" onclick="selectQuizOption('goal', 'Заспокоєння та зняття висипань', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="goalCalm">Заспокоєння та акне</button>
+            <button type="button" onclick="selectQuizOption('goal', 'Ліфтинг, пружність та рівний тон', this)" class="quiz-opt border border-sand bg-white hover:border-espresso py-3 px-4 rounded-xl text-xs sm:text-sm font-medium text-espresso transition cursor-pointer" data-i18n="goalLift">Пружність та рівний тон</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <input type="text" id="quizName" required placeholder="Ваше ім’я *" class="bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-4 py-3.5 text-sm text-espresso" />
+          <input type="text" id="quizTelegram" required placeholder="Ваш Telegram (@username або телефон) *" class="bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-4 py-3.5 text-sm text-espresso" />
+        </div>
+
+        <button type="submit" id="quizSubmitBtn" class="w-full bg-espresso text-pearl hover:bg-terracotta transition duration-300 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.18em] shadow-editorial cursor-pointer" data-i18n="quizSubmit">
+          Отримати персональну схему догляду
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Brand Philosophy & Guarantees -->
+  <section id="philosophy" class="py-16 sm:py-20 border-t border-sand/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-6 rounded-2xl bg-white border border-sand/70">
+        <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-terracotta mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="phil1Title">Прямі поставки з Кореї</h3>
+        <p class="text-sm text-taupe leading-relaxed" data-i18n="phil1Desc">Кожен флакон має актуальний термін придатності, оригінальне маркування виробника та перевірений сертифікат якості.</p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white border border-sand/70">
+        <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-terracotta mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="phil2Title">Естетичне пакування та подарунки</h3>
+        <p class="text-sm text-taupe leading-relaxed" data-i18n="phil2Desc">Дбайливо пакуємо замовлення в фірмовий тиш’ю-папір і додаємо пробники корейських бестселерів у кожну посилку.</p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white border border-sand/70">
+        <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-terracotta mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-espresso mb-2" data-i18n="phil3Title">Турботливий сервіс у Telegram</h3>
+        <p class="text-sm text-taupe leading-relaxed" data-i18n="phil3Desc">Швидко підтверджуємо замовлення в Telegram, допомагаємо поєднати активи та надсилаємо ТТН одразу після відправки.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer class="bg-espresso text-pearl/85 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-pearl text-espresso flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+              </svg>
+            </div>
+            <span class="font-serif text-2xl font-semibold tracking-[0.18em] text-pearl">
+              SEOUL <span class="italic font-normal text-gold tracking-[0.06em]">GLOW</span>
+            </span>
+          </div>
+          <p class="text-sm text-pearl/65 max-w-sm leading-relaxed" data-i18n="footerAbout">
+            Бутик оригінальної корейської косметики в Україні. Ретельно відібрані формули для здорового сяйва та щоденного задоволення від ритуалу догляду.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gold" data-i18n="footerNavTitle">Навігація</h4>
+          <ul class="space-y-2 text-sm text-pearl/70">
+            <li><a href="#catalog" class="hover:text-pearl transition" data-i18n="footerNav1">Каталог бестселерів</a></li>
+            <li><a href="#ritual" class="hover:text-pearl transition" data-i18n="footerNav2">4 кроки корейського догляду</a></li>
+            <li><a href="#quiz" class="hover:text-pearl transition" data-i18n="footerNav3">Онлайн-підбір косметики</a></li>
+            <li><a href="#philosophy" class="hover:text-pearl transition" data-i18n="footerNav4">Гарантія оригінальності</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gold" data-i18n="footerDelivTitle">Доставка та оплата</h4>
+          <p class="text-sm text-pearl/70 leading-relaxed" data-i18n="footerDelivDesc">
+            Відправка Новою Поштою по всій Україні щодня. Безкоштовна доставка для замовлень від 2 000 ₴.
+          </p>
+          <p class="text-xs text-pearl/50 pt-1" data-i18n="footerHours">Графік обробки замовлень: Пн–Нд, 09:00 – 21:00</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pearl/50">
+        <span data-i18n="footerCopy">© 2026 SEOUL GLOW. Усі права захищено.</span>
+        <span>Curated K-Beauty Boutique • Ukraine</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm">
+    <div class="bg-pearl rounded-3xl max-w-2xl w-full overflow-hidden shadow-float border border-sand relative animate-fade-up">
+      <button type="button" onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-espresso hover:bg-espresso hover:text-pearl flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Checkout Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs transition-opacity"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-pearl shadow-float flex flex-col border-l border-sand">
+      
+      <!-- Cart Header -->
+      <div class="px-6 py-5 border-b border-sand flex items-center justify-between bg-white">
+        <div>
+          <h3 class="font-serif text-2xl font-semibold text-espresso" data-i18n="cartDrawerTitle">Ваш кошик</h3>
+          <p class="text-xs text-taupe" id="freeShippingText">До безкоштовної доставки залишилось 2 000 ₴</p>
+        </div>
+        <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full hover:bg-ivory flex items-center justify-center text-espresso transition cursor-pointer">✕</button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="w-full h-1.5 bg-sand">
+        <div id="shippingBar" class="h-full bg-terracotta transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Scrollable Cart Items + Checkout Form -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="cartItemsList" class="space-y-4">
+          <!-- Cart items rendered here -->
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="hidden pt-5 border-t border-sand space-y-3.5">
+          <h4 class="font-serif text-xl font-semibold text-espresso" data-i18n="checkoutTitle">Оформлення замовлення</h4>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-taupe mb-1" data-i18n="lblName">Ім’я та прізвище *</label>
+            <input type="text" id="custName" required placeholder="Олена Коваленко" class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-taupe mb-1" data-i18n="lblPhone">Номер телефону *</label>
+            <input type="tel" id="custPhone" required placeholder="+38 (0__) ___-__-__" class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1" data-i18n="lblTelegram">Ваш Telegram для зв’язку *</label>
+            <input type="text" id="custTelegram" required placeholder="@username або посилання t.me/..." class="w-full bg-white border border-terracotta/50 focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-taupe mb-1" data-i18n="lblCity">Місто *</label>
+              <input type="text" id="custCity" required placeholder="Київ / Харків" class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-taupe mb-1" data-i18n="lblBranch">Нова Пошта № *</label>
+              <input type="text" id="custBranch" required placeholder="Відділення / поштомат" class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-taupe mb-1" data-i18n="lblPayment">Спосіб оплати</label>
+            <select id="custPayment" class="w-full bg-white border border-sand focus:border-terracotta outline-none rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="Оплата за реквізитами (IBAN / картка)" data-i18n="payCard">Оплата за
