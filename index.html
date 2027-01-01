@@ -778,17 +778,18 @@
                         Бутик оригінальної корейської доглядової косметики. Прозорі склади, прямі поставки із Сеулу та турботливий клієнтський сервіс.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition">
+                        <a href="https://t.me/nrav_store" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition">
                             <i data-lucide="send" class="w-3.5 h-3.5"></i>
                             <span>Telegram</span>
                         </a>
-                        <a href="viber://chat?number=%2B380991234567" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition">
+                        <button type="button" onclick="openViber()" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition cursor-pointer">
                             <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
                             <span>Viber</span>
-                        </a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition">
+                        </button>
+                        <a href="https://www.instagram.com/vika_zenlife/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory/10 hover:bg-terracotta text-xs font-medium flex items-center gap-2 transition">
                             <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-                            <span>Instagram</span>
+                            <span data-i18n="footer_ig_owner">Власниця NRAV</span>
+                            <span class="text-blush">@vika_zenlife</span>
                         </a>
                     </div>
                 </div>
@@ -831,7 +832,7 @@
     <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
         <div id="messenger-menu" class="hidden flex-col items-end gap-2.5 mb-1 transition-all">
             <a
-                href="https://t.me/YOUR_USERNAME"
+                href="https://t.me/nrav_store"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-full bg-alabaster border border-sand shadow-lg hover:border-[#229ED9] transition"
@@ -844,9 +845,10 @@
                 </span>
             </a>
 
-            <a
-                href="viber://chat?number=%2B380991234567"
-                class="flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-full bg-alabaster border border-sand shadow-lg hover:border-[#7360F2] transition"
+            <button
+                type="button"
+                onclick="openViber()"
+                class="flex items-center gap-3 pl-4 pr-3 py-2.5 rounded-full bg-alabaster border border-sand shadow-lg hover:border-[#7360F2] transition cursor-pointer"
             >
                 <span data-i18n="msg_viber" class="text-xs font-medium text-espresso">Написати у Viber</span>
                 <span class="w-9 h-9 rounded-full bg-[#7360F2] text-white flex items-center justify-center shrink-0">
@@ -854,7 +856,7 @@
                         <path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.679.633 9.792c-.066 3.112-.147 8.95 5.497 10.54h.005l-.004 2.416s-.037.977.609 1.176c.777.242 1.233-.497 1.977-1.297.409-.44.971-1.087 1.397-1.583 3.848.323 6.809-.417 7.147-.527.777-.252 5.175-.816 5.893-6.652.739-6.02-.356-9.825-2.323-11.545-.002-.001-.003-.003-.005-.004C19.019.662 16.342.043 13.116.004c0 0-.649-.041-1.718-.002zm.064 1.662c.912-.034 1.464.002 1.464.002 2.752.033 5.052.536 6.597 1.938 1.677 1.467 2.573 4.865 1.943 9.999-.608 4.948-4.205 5.264-4.864 5.478-.287.093-2.895.741-6.183.52 0 0-2.448 2.948-3.213 3.719-.121.122-.262.17-.356.147-.133-.033-.17-.193-.168-.426l.019-4.017c-4.789-1.329-4.506-6.332-4.451-8.972.055-2.641.553-4.799 2.022-6.258 1.976-1.811 5.541-2.104 7.19-2.13zm.43 2.596a.392.392 0 0 0-.014.783c2.874.165 5.174 2.41 5.388 5.281a.392.392 0 0 0 .782-.058c-.242-3.255-2.852-5.802-6.112-5.99a.42.42 0 0 0-.044-.016zm.645 1.931a.392.392 0 0 0-.067.779c1.693.237 3.016 1.564 3.249 3.257a.392.392 0 1 0 .777-.107c-.283-2.052-1.889-3.662-3.941-3.949a.395.395 0 0 0-.018.02zm-4.633.246c-.298-.005-.607.11-.854.342-.587.551-.893 1.186-.918 1.882-.034.937.372 2.078 1.24 3.49 1.387 2.256 3.262 3.924 5.573 4.959 1.073.48 2.02.723 2.815.723.717 0 1.325-.203 1.805-.605.479-.401.771-.955.869-1.646.068-.476-.126-.928-.517-1.209l-2.154-1.547c-.427-.307-.986-.278-1.381.071l-.577.511c-.236.209-.578.248-.855.097a8.187 8.187 0 0 1-2.866-2.865.725.725 0 0 1 .097-.855l.511-.577c.349-.395.378-.954.071-1.381L9.06 6.954a1.158 1.158 0 0 0-.956-.517z"/>
                     </svg>
                 </span>
-            </a>
+            </button>
         </div>
 
         <button
@@ -902,9 +904,50 @@
                     Дякуємо за довіру до NRAV Store. Ми вже отримали вашу заявку та скоро напишемо вам у Telegram для підтвердження відправки.
                 </p>
             </div>
-            <button type="button" onclick="closeOrderSuccessModal()" data-i18n="modal_ok_btn" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracottaDark text-ivory text-xs font-medium uppercase tracking-widest transition cursor-pointer">
-                Повернутися до магазину
+            <div id="success-order-actions" class="space-y-2.5">
+                <a
+                    href="https://t.me/nrav_store"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 rounded-full bg-[#229ED9] hover:bg-[#1B8BC2] text-white text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2"
+                >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Перейти в Telegram (@nrav_store)</span>
+                </a>
+                <button type="button" onclick="closeOrderSuccessModal()" data-i18n="modal_ok_btn" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracottaDark text-ivory text-xs font-medium uppercase tracking-widest transition cursor-pointer">
+                    Повернутися до магазину
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО VIBER (FALLBACK ДЛЯ ПК ТА БРАУЗЕРІВ) ==================== -->
+    <div id="viber-modal" onclick="if(event.target===this) closeViberModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/50 backdrop-blur-xs">
+        <div class="bg-ivory rounded-[2rem] max-w-sm w-full p-6 sm:p-7 border border-sand shadow-2xl modal-animate relative text-center space-y-5">
+            <button type="button" onclick="closeViberModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-alabaster hover:bg-blush border border-sand flex items-center justify-center text-espresso transition cursor-pointer" aria-label="Закрити">
+                <i data-lucide="x" class="w-4 h-4"></i>
             </button>
+            <div class="w-14 h-14 rounded-full bg-[#7360F2]/15 text-[#7360F2] mx-auto flex items-center justify-center">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+                    <path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.177.696 6.679.633 9.792c-.066 3.112-.147 8.95 5.497 10.54h.005l-.004 2.416s-.037.977.609 1.176c.777.242 1.233-.497 1.977-1.297.409-.44.971-1.087 1.397-1.583 3.848.323 6.809-.417 7.147-.527.777-.252 5.175-.816 5.893-6.652.739-6.02-.356-9.825-2.323-11.545-.002-.001-.003-.003-.005-.004C19.019.662 16.342.043 13.116.004c0 0-.649-.041-1.718-.002zm.064 1.662c.912-.034 1.464.002 1.464.002 2.752.033 5.052.536 6.597 1.938 1.677 1.467 2.573 4.865 1.943 9.999-.608 4.948-4.205 5.264-4.864 5.478-.287.093-2.895.741-6.183.52 0 0-2.448 2.948-3.213 3.719-.121.122-.262.17-.356.147-.133-.033-.17-.193-.168-.426l.019-4.017c-4.789-1.329-4.506-6.332-4.451-8.972.055-2.641.553-4.799 2.022-6.258 1.976-1.811 5.541-2.104 7.19-2.13zm.43 2.596a.392.392 0 0 0-.014.783c2.874.165 5.174 2.41 5.388 5.281a.392.392 0 0 0 .782-.058c-.242-3.255-2.852-5.802-6.112-5.99a.42.42 0 0 0-.044-.016zm.645 1.931a.392.392 0 0 0-.067.779c1.693.237 3.016 1.564 3.249 3.257a.392.392 0 1 0 .777-.107c-.283-2.052-1.889-3.662-3.941-3.949a.395.395 0 0 0-.018.02zm-4.633.246c-.298-.005-.607.11-.854.342-.587.551-.893 1.186-.918 1.882-.034.937.372 2.078 1.24 3.49 1.387 2.256 3.262 3.924 5.573 4.959 1.073.48 2.02.723 2.815.723.717 0 1.325-.203 1.805-.605.479-.401.771-.955.869-1.646.068-.476-.126-.928-.517-1.209l-2.154-1.547c-.427-.307-.986-.278-1.381.071l-.577.511c-.236.209-.578.248-.855.097a8.187 8.187 0 0 1-2.866-2.865.725.725 0 0 1 .097-.855l.511-.577c.349-.395.378-.954.071-1.381L9.06 6.954a1.158 1.158 0 0 0-.956-.517z"/>
+                </svg>
+            </div>
+            <div class="space-y-1.5">
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Viber</h3>
+                <p class="text-xs text-muted">+380 73 120 74 64</p>
+            </div>
+            <div class="space-y-2.5">
+                <a href="viber://chat?number=%2B380731207464" class="w-full py-3 rounded-full bg-[#7360F2] hover:bg-[#5E4BD8] text-white text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2">
+                    <span>Відкрити чат у Viber</span>
+                </a>
+                <a href="viber://add?number=380731207464" class="w-full py-3 rounded-full bg-alabaster hover:bg-blush border border-sand text-espresso text-xs font-medium transition flex items-center justify-center gap-2">
+                    <span>Додати номер у контакти</span>
+                </a>
+                <button type="button" onclick="copyViberPhone()" class="w-full py-3 rounded-full bg-ivory hover:bg-sand/60 border border-sand text-espresso text-xs font-medium transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Скопіювати +380 73 120 74 64</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1010,6 +1053,8 @@
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
+        const TELEGRAM_USERNAME = 'nrav_store';
+        const TELEGRAM_PROFILE_URL = `https://t.me/${TELEGRAM_USERNAME}`;
         const TELEGRAM_BOT_TOKEN = '9027060220:AAG8sd-IRDNccvDV6NcvOY45Na2c7MITE9o';
         const TELEGRAM_CHAT_ID = '824939321';
         const GOOGLE_SHEETS_WEBHOOK = 'ВСТАВТЕ_СЮДИ_ПОСИЛАННЯ_З_APPS_SCRIPT';
@@ -1151,6 +1196,7 @@
                 rev3_author: 'Дарина Савченко',
                 rev3_skin: 'Тип шкіри: суха',
                 rev3_city: 'м. Харків',
+                footer_ig_owner: 'Власниця NRAV',
                 footer_about: 'Бутик оригінальної корейської доглядової косметики. Прозорі склади, прямі поставки із Сеулу та турботливий клієнтський сервіс.',
                 footer_nav: 'Навігація',
                 footer_deliv: 'Доставка та оплата',
@@ -1330,6 +1376,7 @@
                 rev3_author: 'Daryna Savchenko',
                 rev3_skin: 'Skin type: Dry',
                 rev3_city: 'Kharkiv',
+                footer_ig_owner: 'Owner of NRAV',
                 footer_about: 'Curated boutique of authentic Korean skincare. Transparent formulas, direct imports from Seoul, and caring customer service.',
                 footer_nav: 'Navigation',
                 footer_deliv: 'Shipping & Payment',
@@ -1680,6 +1727,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href*="t.me/"]').forEach((link) => {
+                link.href = TELEGRAM_PROFILE_URL;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+            });
+
             setLanguage(currentLang, false);
             initSwipeGestures();
             document.addEventListener('keydown', (e) => {
@@ -2316,6 +2369,53 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
+
+        const VIBER_PHONE_RAW = '+380731207464';
+        const VIBER_PHONE_PRETTY = '+380 73 120 74 64';
+
+        function openViber() {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const chatUrl = 'viber://chat?number=%2B380731207464';
+            if (isMobile) {
+                window.location.href = chatUrl;
+                setTimeout(() => {
+                    const modal = document.getElementById('viber-modal');
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        if (window.lucide) lucide.createIcons();
+                    }
+                }, 900);
+            } else {
+                const modal = document.getElementById('viber-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }
+
+        function closeViberModal() {
+            const modal = document.getElementById('viber-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function copyViberPhone() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(VIBER_PHONE_RAW).then(() => {
+                    showToast('Скопійовано!', VIBER_PHONE_PRETTY);
+                }).catch(() => {
+                    showToast('Номер Viber', VIBER_PHONE_PRETTY);
+                });
+            } else {
+                showToast('Номер Viber', VIBER_PHONE_PRETTY);
+            }
+        }
+
         function toggleMessengerMenu() {
             const menu = document.getElementById('messenger-menu');
             menu.classList.toggle('hidden');
@@ -2481,25 +2581,40 @@
             const modal = document.getElementById('order-success-modal');
             const badge = document.getElementById('success-order-badge');
             const details = document.getElementById('success-order-details');
+            const actions = document.getElementById('success-order-actions');
 
             if (badge) badge.textContent = `#${orderId}`;
             if (details) {
-                const baseText = currentLang === 'en'
+                details.textContent = currentLang === 'en'
                     ? `Thank you, ${name}! Order #${orderId} (${totalPrice} UAH) has been received. We will contact you shortly on ${telegram}.`
                     : `Дякуємо, ${name}! Замовлення #${orderId} на суму ${totalPrice} грн прийнято. Найближчим часом ми напишемо вам у ${telegram}.`;
+            }
+
+            if (actions) {
+                const tgLabel = currentLang === 'en' ? 'Open Telegram (@nrav_store)' : 'Перейти в Telegram (@nrav_store)';
+                const backLabel = I18N[currentLang].modal_ok_btn;
+                let paypalBtnHtml = '';
 
                 if (payment === 'PayPal' && PAYPAL_ME_USERNAME && !PAYPAL_ME_USERNAME.includes('ВАШ_ЛОГІН')) {
                     const usdAmount = (totalPrice / UAH_TO_USD_RATE).toFixed(2);
                     const paypalUrl = `https://www.paypal.com/paypalme/${PAYPAL_ME_USERNAME}/${usdAmount}USD`;
-                    details.innerHTML = `
-                        ${baseText}
-                        <a href="${paypalUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#0070BA] hover:bg-[#005EA6] text-white text-xs font-semibold tracking-wide transition">
+                    paypalBtnHtml = `
+                        <a href="${paypalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#0070BA] hover:bg-[#005EA6] text-white text-xs font-semibold tracking-wide transition">
                             Оплатити ${usdAmount} USD через PayPal
                         </a>
                     `;
-                } else {
-                    details.textContent = baseText;
                 }
+
+                actions.innerHTML = `
+                    ${paypalBtnHtml}
+                    <a href="${TELEGRAM_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-[#229ED9] hover:bg-[#1B8BC2] text-white text-xs font-semibold uppercase tracking-widest transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>${tgLabel}</span>
+                    </a>
+                    <button type="button" onclick="closeOrderSuccessModal()" class="w-full py-3.5 rounded-full bg-espresso hover:bg-terracottaDark text-ivory text-xs font-medium uppercase tracking-widest transition cursor-pointer">
+                        ${backLabel}
+                    </button>
+                `;
             }
 
             modal.classList.remove('hidden');
