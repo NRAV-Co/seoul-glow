@@ -1579,8 +1579,8 @@
                 brand: 'CENTELLIAN24',
                 name: 'Medeca Derma Mask',
                 category: 'mask',
-                pricePiece: 95,
-                pricePack: 750,
+                pricePiece: 150,
+                pricePack: 1300,
                 packLabel: { uk: 'Уп (10 шт)', en: 'Pack (10 pcs)' },
                 rating: 4.9,
                 isBestseller: true,
@@ -2083,7 +2083,7 @@
                                 ${dict.variant_piece} (${product.pricePiece} ${dict.currency})
                             </button>
                             <button type="button" onclick="setCardVariant(${product.id}, 'pack'); openQuickView(${product.id});" class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${activeVariant === 'pack' ? 'bg-terracotta text-white' : 'text-muted'}">
-                                ${product.packLabel?.[currentLang] || dict.variant_pack} (${product.pricePack} ${dict.currency})
+                                ${dict.packLabel?.[currentLang] || dict.variant_pack} (${product.pricePack} ${dict.currency})
                             </button>
                         </div>
                     </div>
