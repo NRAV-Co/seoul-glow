@@ -6,8 +6,8 @@
     <title>NRAV Store (nrav.store) — Бутик оригінальної корейської косметики</title>
 
     <!-- Фавіконка з логотипом NRAV Store -->
-    <link rel="icon" type="image/jpeg" href="favicon.jpg">
-    <link rel="apple-touch-icon" href="favicon.jpg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
 
     <!-- Преміальна редакційна типографіка: Cinzel + Cormorant Garamond + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -820,6 +820,10 @@
                 <p data-i18n="footer_copy">© 2026 NRAV Store (nrav.store). Усі права захищено.</p>
                 <p data-i18n="footer_orig">100% Оригінальна косметика з Південної Кореї</p>
             </div>
+            <!-- Пояснення про маркування цін у корейських вонах (₩) -->
+            <p data-i18n="footer_won_note" class="pt-4 mt-4 border-t border-ivory/10 text-[10px] sm:text-[11px] text-ivory/45 text-center leading-relaxed">
+                * Примітка щодо цін у ₩ (південнокорейських вонах): маркування на деяких упаковках (наприклад, ₩1,000) є локальною рекомендованою ціною виробника на внутрішньому ринку Південної Кореї та не включає міжнародну логістику, митне оформлення і доставку в Україну. Актуальна вартість у гривнях вказана на картках товарів.
+            </p>
         </div>
     </footer>
 
@@ -974,6 +978,7 @@
                         <label for="order-payment" data-i18n="chk_pay" class="block text-[11px] font-medium text-muted mb-1">Спосіб оплати *</label>
                         <select id="order-payment" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-sand text-sm text-espresso focus:outline-none focus:border-terracotta">
                             <option value="Оплата на рахунок ФОП / картку" id="pay-opt-1">Оплата на рахунок ФОП / картку</option>
+                            <option value="PayPal" id="pay-opt-3">PayPal (онлайн-оплата)</option>
                             <option value="Накладений платіж при отриманні" id="pay-opt-2">Накладений платіж при отриманні</option>
                         </select>
                     </div>
@@ -1008,6 +1013,9 @@
         const TELEGRAM_BOT_TOKEN = '9027060220:AAG8sd-IRDNccvDV6NcvOY45Na2c7MITE9o';
         const TELEGRAM_CHAT_ID = '824939321';
         const GOOGLE_SHEETS_WEBHOOK = 'ВСТАВТЕ_СЮДИ_ПОСИЛАННЯ_З_APPS_SCRIPT';
+        // Вкажіть ваш логін PayPal.Me (наприклад: 'nravstore' -> https://paypal.me/nravstore)
+        const PAYPAL_ME_USERNAME = 'ВАШ_ЛОГІН_PAYPAL';
+        const UAH_TO_USD_RATE = 41.5; // Орієнтовний курс для PayPal (PayPal не приймає UAH напряму)
 
         const I18N = {
             uk: {
@@ -1152,6 +1160,7 @@
                 footer_pay: 'Оплата за реквізитами ФОП або післяплата',
                 footer_copy: '© 2026 NRAV Store (nrav.store). Усі права захищено.',
                 footer_orig: '100% Оригінальна косметика з Південної Кореї',
+                footer_won_note: '* Примітка щодо цін у ₩ (південнокорейських вонах): маркування на деяких упаковках (наприклад, ₩1,000) є локальною рекомендованою ціною виробника на внутрішньому ринку Південної Кореї та не включає міжнародну логістику, митне оформлення і доставку в Україну. Актуальна вартість у гривнях вказана на картках товарів.',
                 msg_tg: 'Написати в Telegram',
                 msg_viber: 'Написати у Viber',
                 cart_title: 'Ваш кошик',
@@ -1330,6 +1339,7 @@
                 footer_pay: 'Card / IBAN payment or Cash on Delivery',
                 footer_copy: '© 2026 NRAV Store (nrav.store). All rights reserved.',
                 footer_orig: '100% Authentic Cosmetics from South Korea',
+                footer_won_note: '* Note on ₩ (South Korean Won) price tags: markings on certain packaging (e.g., ₩1,000) indicate local domestic retail prices in South Korea and exclude international shipping, customs, and delivery to Ukraine. Current prices in UAH are shown on product cards.',
                 msg_tg: 'Chat on Telegram',
                 msg_viber: 'Chat on Viber',
                 cart_title: 'Your Shopping Bag',
@@ -1750,7 +1760,8 @@
                 'goal-opt-3': dict.goal_opt_3,
                 'goal-opt-4': dict.goal_opt_4,
                 'pay-opt-1': dict.pay_opt_1,
-                'pay-opt-2': dict.pay_opt_2
+                'pay-opt-2': dict.pay_opt_2,
+                'pay-opt-3': 'PayPal (USD)'
             };
             Object.entries(mapText).forEach(([id, txt]) => {
                 const el = document.getElementById(id);
@@ -2458,7 +2469,7 @@
                 updateCartUI();
                 event.target.reset();
                 toggleCart();
-                openOrderSuccessModal(orderId, name, telegram, totalPrice);
+                openOrderSuccessModal(orderId, name, telegram, totalPrice, payment);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnHtml;
@@ -2466,16 +2477,29 @@
             }
         }
 
-        function openOrderSuccessModal(orderId, name, telegram, totalPrice) {
+        function openOrderSuccessModal(orderId, name, telegram, totalPrice, payment = '') {
             const modal = document.getElementById('order-success-modal');
             const badge = document.getElementById('success-order-badge');
             const details = document.getElementById('success-order-details');
 
             if (badge) badge.textContent = `#${orderId}`;
             if (details) {
-                details.textContent = currentLang === 'en'
+                const baseText = currentLang === 'en'
                     ? `Thank you, ${name}! Order #${orderId} (${totalPrice} UAH) has been received. We will contact you shortly on ${telegram}.`
                     : `Дякуємо, ${name}! Замовлення #${orderId} на суму ${totalPrice} грн прийнято. Найближчим часом ми напишемо вам у ${telegram}.`;
+
+                if (payment === 'PayPal' && PAYPAL_ME_USERNAME && !PAYPAL_ME_USERNAME.includes('ВАШ_ЛОГІН')) {
+                    const usdAmount = (totalPrice / UAH_TO_USD_RATE).toFixed(2);
+                    const paypalUrl = `https://www.paypal.com/paypalme/${PAYPAL_ME_USERNAME}/${usdAmount}USD`;
+                    details.innerHTML = `
+                        ${baseText}
+                        <a href="${paypalUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[#0070BA] hover:bg-[#005EA6] text-white text-xs font-semibold tracking-wide transition">
+                            Оплатити ${usdAmount} USD через PayPal
+                        </a>
+                    `;
+                } else {
+                    details.textContent = baseText;
+                }
             }
 
             modal.classList.remove('hidden');
